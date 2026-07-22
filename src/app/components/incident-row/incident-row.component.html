@@ -1,0 +1,33 @@
+<tr>
+  <td>
+    <strong>{{ incident.id }}</strong>
+    <div class="muted">{{ incident.service }}</div>
+  </td>
+  <td>{{ incident.title }}</td>
+  <td>
+    <span class="severity" [class]="incident.severity">{{ incident.severity }}</span>
+  </td>
+  <td>
+    <app-sla-badge [state]="slaState"></app-sla-badge>
+    <div class="muted">{{ incident.elapsedMinutes }} / {{ incident.slaMinutes }} min</div>
+  </td>
+  <td>
+    <select [value]="incident.status" (change)="onStatusChange($any($event.target).value)">
+      <option value="open">Open</option>
+      <option value="investigating">Investigating</option>
+      <option value="mitigated">Mitigated</option>
+      <option value="resolved">Resolved</option>
+    </select>
+  </td>
+  <td>
+    <select
+      [value]="incident.assignee ?? ''"
+      (change)="onAssign($any($event.target).value)"
+    >
+      <option value="" disabled>Unassigned</option>
+      <option *ngFor="let eng of engineers" [value]="eng.name">
+        {{ eng.name }}{{ eng.onCall ? ' (on-call)' : '' }}
+      </option>
+    </select>
+  </td>
+</tr>

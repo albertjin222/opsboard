@@ -1,0 +1,28 @@
+.muted {
+  color: #64748b;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+.severity {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.P1 {
+  color: #dc2626;
+}
+.P2 {
+  color: #ea580c;
+}
+.P3 {
+  color: #ca8a04;
+}
+
+select {
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  font-size: 0.85rem;
+}
